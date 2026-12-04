@@ -1,0 +1,124 @@
+{
+  "name": "arqam",
+  "version": "2.0.1",
+  "arqamEngine": "1.90",
+  "description": "Arabic number-to-words (tafqeet): amounts in 188 currencies, numbers, ordinals, percentages, units of measure, Gregorian or Hijri dates, times and fractions, with full i'rab and tashkeel; an Intl-style formatter (arqamAR.NumberFormat). Also reads Arabic number words back into numbers, dialects included. No dependencies, no network. 2.x is a new library; the old one is arqam@1.",
+  "keywords": [
+    "arabic",
+    "tafqeet",
+    "تفقيط",
+    "number to words",
+    "numbers in words",
+    "currency",
+    "cheque",
+    "invoice",
+    "hijri",
+    "ordinal",
+    "i18n",
+    "intl",
+    "numberformat",
+    "units",
+    "tafqit",
+    "tafgeet",
+    "tafgit",
+    "tafkeet",
+    "tafkit",
+    "taf'eet",
+    "tafqeat",
+    "tafqīṭ",
+    "Arabic number to words",
+    "numbers to Arabic words",
+    "amount in Arabic words",
+    "Arabic cheque words",
+    "convert numbers to Arabic text",
+    "numbers to words",
+    "arabic numbers",
+    "arabic numbers to words",
+    "numbers to words arabic",
+    "nwordsAR",
+    "nArabicWords",
+    "التفقيط",
+    "تفقيط المبالغ",
+    "تفقيط الأرقام",
+    "كتابة الأرقام بالحروف",
+    "كتابة المبلغ بالحروف",
+    "تحويل الأرقام إلى كلمات",
+    "تحويل الارقام الى كلمات",
+    "تحويل الارقام الى حروف",
+    "الأرقام إلى كلمات عربية",
+    "الأرقام إلى كلمات",
+    "الارقام كتابة"
+  ],
+  "author": "Mohsen Alyafei",
+  "license": "MIT",
+  "homepage": "https://arqampro.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohsenAlyafei/arqam.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MohsenAlyafei/arqam/issues"
+  },
+  "main": "./dist/arqamAR.mjs",
+  "module": "./dist/arqamAR.mjs",
+  "types": "./dist/arqamAR.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/arqamAR.d.mts",
+      "import": "./dist/arqamAR.mjs",
+      "default": "./dist/arqamAR.mjs"
+    },
+    "./en": {
+      "types": "./dist/arqamEN.d.mts",
+      "import": "./dist/arqamEN.mjs",
+      "default": "./dist/arqamEN.mjs"
+    },
+    "./words": {
+      "types": "./dist/arqamWordsToNumbers.d.mts",
+      "import": "./dist/arqamWordsToNumbers.mjs",
+      "default": "./dist/arqamWordsToNumbers.mjs"
+    },
+    "./explain": {
+      "types": "./dist/arqamExplain.d.mts",
+      "import": "./dist/arqamExplain.mjs",
+      "default": "./dist/arqamExplain.mjs"
+    },
+    "./units": {
+      "types": "./dist/arqamUnits.d.mts",
+      "import": "./dist/arqamUnits.mjs",
+      "default": "./dist/arqamUnits.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/arqamAR.mjs",
+    "dist/arqamAR.d.mts",
+    "dist/arqamEN.mjs",
+    "dist/arqamEN.d.mts",
+    "dist/arqamWordsToNumbers.mjs",
+    "dist/arqamWordsToNumbers.d.mts",
+    "dist/arqamExplain.mjs",
+    "dist/arqamExplain.d.mts",
+    "dist/arqamUnits.mjs",
+    "dist/arqamUnits.d.mts",
+    "dist/SRI.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/arqamEN.mjs",
+    "./dist/arqamUnits.mjs",
+    "./dist/arqamWordsToNumbers.mjs",
+    "./dist/arqamExplain.mjs"
+  ],
+  "engines": {
+    "node": ">=14.13"
+  },
+  "scripts": {
+    "build": "node tools/build_units.js && python3 tools/build_dist.py",
+    "test": "node tests/arqamAR.test.js && node tests/dist.test.js && node tests/fuzz.test.js && node tests/property.test.js && node tests/w2n.test.js && node tests/explain.test.js && node tests/golden-book.test.js",
+    "prepublishOnly": "npm test",
+    "test:quick": "node tests/quick.js",
+    "benchmark": "node tools/benchmark.js"
+  }
+}
