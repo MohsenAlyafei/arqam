@@ -35,11 +35,11 @@
 ## Arabic numbers in words, written the way a grammarian would
 
 Cheques, invoices, contracts and certificates need amounts in words that are *right*, not almost right.
-Arqam writes them with the correct gender, number and case every time, and is checked against the Golden Book's **321,696 entries** (285,624 number forms and 36,072 currency-amount forms). The successor of tafqit and nArabicWords.
+Arqam writes them with the correct gender, number and case every time, and is checked against the Golden Book's **350,100 entries** (314,028 number forms and 36,072 currency-amount forms). The successor of tafqit and nArabicWords.
 
 | Why Arqam | What you get |
 |---|---|
-| **Correct&nbsp;Arabic,&nbsp;every&nbsp;time** | Gender agreement for 3–10, the dual, all three cases of إعراب (rafʿ, naṣb and jarr) and tashkeel at six levels, from none to full, checked against the Golden Book's 321,696 entries (285,624 number forms and 36,072 currency-amount forms) |
+| **Correct&nbsp;Arabic,&nbsp;every&nbsp;time** | Gender agreement for 3–10, the dual, all three cases of إعراب (rafʿ, naṣb and jarr) and tashkeel at six levels, from none to full, checked against the Golden Book's 350,100 entries (314,028 number forms and 36,072 currency-amount forms) |
 | **Ready&nbsp;for&nbsp;cheques&nbsp;and&nbsp;invoices** | 188 currencies with their subunits, «فقط … لا غير», the legal wording, and the same amount in English |
 | **No&nbsp;size&nbsp;limit** | Whole numbers of any length and decimals with as many places as you need; the benchmark writes numbers of up to 1,000,000 digits |
 | **More&nbsp;than&nbsp;amounts** | Ordinals up to 999,999, Hijri and Gregorian dates, times and fractions |
@@ -47,7 +47,7 @@ Arqam writes them with the correct gender, number and case every time, and is ch
 | **Explains&nbsp;its&nbsp;own&nbsp;grammar** | `arqam/explain` gives each word's case (الإعراب), the reason and the rule: for schools, students and proofreaders |
 | **Units&nbsp;of&nbsp;measure** | `arqam/units`: 304 units, by their international or Arabic names |
 | **Arabic&nbsp;and&nbsp;English** | `arqam/en` writes the same amount in UK or US English, for bilingual documents |
-| **The&nbsp;Golden&nbsp;Book** | A free reference of Arabic number and amount words: 7,934 numbers in every gender and case, with no marks, the tanween alif or full tashkeel, with and without the legal form, as JSON: 321,696 entries (285,624 number forms and 36,072 currency-amount forms). Use it to test any tafqeet engine, in any programming language: [golden/](golden/) · [see it online](https://arqampro.com/docs/golden.html) |
+| **The&nbsp;Golden&nbsp;Book** | A free reference of Arabic number and amount words: 7,934 numbers in every gender and case, with no marks, the tanween alif or full tashkeel, with and without the legal form, as JSON: 350,100 entries (314,028 number forms and 36,072 currency-amount forms). Use it to test any tafqeet engine, in any programming language: [golden/](golden/) · [see it online](https://arqampro.com/docs/golden.html) |
 | **Light&nbsp;and&nbsp;private** | Pure JavaScript, no dependencies, nothing sent over the network, TypeScript types, MIT licence |
 
 **Try it in ten seconds:**
@@ -70,9 +70,12 @@ import "arqam/en";   // English: adds itself to arqam, so it needs no name
 
 arqam("1250.50", "ar-SA", {style: "currency", currency: "SAR"});
 // ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً
+
 arqam("1250.50", "en-US", {style: "currency", currency: "SAR"});
 // One Thousand Two Hundred Fifty Saudi Riyals and Fifty Halalahs
+
 arqam(1250);   // ألف ومائتان وخمسون
+
 // a BigInt, for whole numbers beyond a JavaScript number's exact range:
 arqam(9007199254740993n, "SAR");
 // تسعة كوادرليونات وسبعة تريليونات ومائة وتسعة وتسعون مليارًا ومائتان وأربعة وخمسون مليونًا وسبعمائة وأربعون ألفًا وتسعمائة وثلاثة وتسعون ريالًا سعوديًا
@@ -86,7 +89,9 @@ same as `arqam.toWords`, and a currency code in place of the locale makes the nu
 
 ```js
 arqam("1250.50", "DZD");   // ألف ومائتان وخمسون دينارًا جزائريًا، وخمسون سنتيمًا
+
 arqam("2", "DZD");   // ديناران جزائريان
+
 arqam("2", "DZD", {prefix: "فقط", suffix: "لا غير"});   // فقط ديناران جزائريان اثنان لا غير
 ```
 
@@ -129,7 +134,7 @@ Arqam (أرقام, meaning "numbers") was built to ensure that every amount on a
 - **188 currencies, exact amounts:** each with its unit and sub-unit, decimal places, gender and plurals. Amounts are read as text or BigInt, so there is no floating-point error, and there is no limit on the size of a number.
 - **More than amounts:** ordinals, approximate quantities (قرابة، ما يزيد على، أقل من، بضعة، نيّف), Hijri and Gregorian dates, times and fractions. Arabic words read back into digits (`arqam/words`), and the إعراب of every word (`arqam/explain`).
 - **No dependencies, runs anywhere:** ES modules for the browser (also straight from jsDelivr), Node, Deno and bundlers; Arabic built in, English as `arqam/en`.
-- **Checked against the Golden Book:** 321,696 entries (285,624 number forms and 36,072 currency-amount forms).
+- **Checked against the Golden Book:** 350,100 entries (314,028 number forms and 36,072 currency-amount forms).
 
 <!-- /gen:why -->
 
@@ -146,6 +151,8 @@ AI models are useful for many things, but an amount in words for a cheque or a c
 
 Arqam runs locally, in microseconds, on fixed grammar rules: the same input gives the same words on every machine,
 and `arqam/explain` shows the rule behind each word.
+
+**You get the same result every time for the same input and options, which is exactly what you want for cheques, invoices, contracts, and legal documents.**
 
 ```js
 arqam.toWords("432215.750", "KWD", {ierab: "nasb", tashkeel: "full"});
@@ -173,7 +180,7 @@ The modules are minified, each under a banner with its version and licence; the 
 
 **In a web page, from a CDN.** jsDelivr serves the latest version of the npm package, so fixes and new features
 arrive by themselves; every new version of Arqam stays backward compatible. To keep one exact version, write
-`arqam@2.0.1` in the address.
+`arqam@2.0.2` in the address.
 
 ```html
 <script type="module">
@@ -204,15 +211,19 @@ For every part, an import map gives the page the same names as npm (`"arqam"`, `
   import "arqam/units";   // units of measure: adds itself to arqam.NumberFormat
 
   arqam("1250.50", "SAR");   // in Arabic words
+
   arqam("1250.50", "en-GB", {currency: "SAR"});   // in English words
+
   wordsToNumbers("ألفان وخمسمائة ريال");   // the number back
+
   arqamExplain("1250.50", {currency: "SAR"}).words;   // each word, with its grammar
+
   new arqam.NumberFormat("ar", {style: "unit", unit: "kilometer"}).format(12.5);
 </script>
 ```
 
 Take only the lines you need. `arqam/en` and `arqam/units` have no `from`: importing them adds English and the units
-to `arqam`, so there is nothing to name. To check the files, give the exact version (`arqam@2.0.1`) and add an
+to `arqam`, so there is nothing to name. To check the files, give the exact version (`arqam@2.0.2`) and add an
 `"integrity"` entry to the import map with the hashes in `dist/SRI.txt`.
 
 **Without npm**, take the files from [`dist/`](dist/) in this repository or from the [download page](https://arqampro.com/download/),
@@ -234,15 +245,22 @@ import "arqam/en";   // English: adds itself to arqam, so it needs no name
 
 arqam("1250.50", "ar-SA", {style: "currency", tashkeel: "full", prefix: "فقط", suffix: "لا غير", brackets: "end", numberingSystem: "latn"});
 // فَقَطْ أَلْفٌ وَمِائَتَانِ وَخَمْسُونَ رِيَالًا سُعُودِيًّا، وَخَمْسُونَ هَلَلَةً لَا غَيْرْ (1,250.50 SAR)
+
 arqam.toDate("18/11/2026", {calendar: "both", style: "compact"});
 // 18 نوفمبر 2026م، الموافق 8 جمادى الآخرة 1448هـ
+
 arqam.toDate("18/11/2026", {calendar: "both", tashkeel: "full"});
 // الثَّامِنَ عَشَرَ مِنْ شَهْرِ نُوفَمْبِرَ لِعَامِ أَلْفَيْنِ وَسِتَّةٍ وَعِشْرِينَ لِلْمِيلَادِ، الْمُوَافِقُ الثَّامِنَ مِنْ شَهْرِ جُمَادَى الْآخِرَةِ لِعَامِ أَلْفٍ وَأَرْبَعِمِائَةٍ وَثَمَانِيَةٍ وَأَرْبَعِينَ لِلْهِجْرَةِ
+
 arqam("1250.50", "en-GB", {style: "currency", currency: "QAR", only: "end", brackets: "end"});
 // One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams Only (QAR 1,250.50)
+
 arqam("1.23456");   // واحد، ومائتان وخمسة وثلاثون جزءًا من الألف
+
 arqam("1.005", "ar-QA", {style: "currency"});   // ريال قطري، ودرهم
+
 arqam("1.005", "ar-QA", {style: "currency", roundingMode: "trunc"});   // ريال قطري
+
 arqam("5", {signDisplay: "always"});   // موجب خمسة
 ```
 
@@ -255,6 +273,7 @@ are there too.
 ```js
 new arqam.NumberFormat("ar-QA", {style: "currency", currency: "QAR"}).format(1250.5);
 // ألف ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا
+
 new arqam.NumberFormat("en-GB", {style: "currency", currency: "QAR"}).format(1250.5);
 // One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams
 ```
@@ -303,17 +322,26 @@ And more:
 arqam("1250.50", "DZD", {prefix: "فقط", suffix: "لا غير"});
 // فقط ألف ومائتان وخمسون دينارًا جزائريًا، وخمسون سنتيمًا لا غير
 arqam.toWords("2000000", "DZD", {ierab: "jarr"});   // مليوني دينار جزائري
-arqam.toWords("2500", "LBP", {approx: "about"});   // قرابة ألفين وخمسمائة ليرة لبنانية
-arqam.toWords("1500", "ar-IQ", {style: "currency"});   // ألف وخمسمائة دينار عراقي
-arqam.toWords("101000", {legal: "full"});   // مائة ألف وألف
-arqam.toWords("21", {style: "ordinal", ordinal: "feminine"});   // الحادية والعشرون
+
+arqam.toWords("2500"   , "LBP", {approx: "about"});   // قرابة ألفين وخمسمائة ليرة لبنانية
+
+arqam.toWords("1500"   , "ar-IQ", {style: "currency"});   // ألف وخمسمائة دينار عراقي
+
+arqam.toWords("101000" , {legal: "full"});   // مائة ألف وألف
+
+arqam.toWords("21"     , {style: "ordinal", ordinal: "feminine"});   // الحادية والعشرون
+
 arqam.toWords("25%");   // خمسة وعشرون بالمائة
 
 "في " + arqam.toDate("26/11/2026", {ierab: "jarr"});
 // في السادس والعشرين من شهر نوفمبر لعام ألفين وستة وعشرين للميلاد
+
 arqam.toTime("15:45");   // الساعة الثالثة وخمس وأربعون دقيقةً عصرًا
+
 arqam.toTime("15:45", {timeParts: "on"});   // الساعة الرابعة إلا الربع عصرًا
+
 arqam.toFraction("3 1/2");   // ثلاثة ونصف
+
 arqam.toFraction("3/4");   // ثلاثة أرباع
 ```
 
@@ -348,8 +376,11 @@ arqam.toDate("23/11/2026", {calendar: "both"});
 
 // a time, an ordinal, an approximate amount, a unit
 arqam.toTime("15:45");   // الساعة الثالثة وخمس وأربعون دقيقةً عصرًا
+
 arqam("21", {ordinal: "feminine"});   // الحادية والعشرون
+
 arqam("125", "MAD", {approx: "plus"});   // مائة ونيف وعشرون درهمًا مغربيًا
+
 new arqam.NumberFormat("ar", {style: "unit", unit: "kilometer-per-hour"}).format(120);
 // مائة وعشرون كيلومترًا في الساعة
 
@@ -371,7 +402,7 @@ https://api.arqampro.com/v1/words?n=1250.50&currency=SAR
 ```
 
 ```json
-{ "input": "1250.50", "words": "ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً", "version": "1.90" }
+{ "input": "1250.50", "words": "ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً", "version": "1.93" }
 ```
 
 `version` is the Arabic engine's version (`arqamEngine` in `package.json`), not the npm package's.
@@ -383,7 +414,8 @@ https://api.arqampro.com/v1/words?n=1250.50&currency=SAR
 | `/v1/english?n=…` | a number or amount in English words |
 | `/v1/date?d=23/11/2026` | a date in words (`calendar=g`, `h` or `b`) |
 | `/v1/time?t=15:45` | a time in words |
-| `/v1/value?text=…` | Arabic words back to their number |
+| `/v1/fraction?f=3%2F4` | a fraction in words (`fractionForm`, `fractionOf=…` for «ثلثا المبلغ») |
+| `/v1/value?text=…` | Arabic words back to their number (`fractions=on`: «ثلاثة أرباع» → `3/4`) |
 | `/v1/explain?n=…` | the إعراب of each word |
 
 The options are the library's own (`currency`, `tashkeel`, `ierab`, `legal`, `wordOrder` …); `format=text` gives the
@@ -482,8 +514,11 @@ and follow the Basran rule for iḍāfa (مائة الألف، مائتا الأ
 ```js
 arqam.utils.count(11, {single: "سيارة", plural: "سيارات", gender: "feminine"});
 // إحدى عشرة سيارةً
+
 arqam.utils.toCase("السادس والعشرون", "jarr");   // السادس والعشرين
+
 arqam.removeTashkeel("أَلْفٌ وَمِائَتَانِ");   // ألف ومائتان
+
 arqam.nisba("قطر");   // قطري
 ```
 
@@ -491,9 +526,12 @@ arqam.nisba("قطر");   // قطري
 import {toWords, toParts, createArqam} from "arqam";
 
 toWords("11", {ordinal: "f"});   // الحادية عشرة
+
 toWords("21", {ordinal: "m", ordinalDefinite: "off"});   // حاد وعشرون  (without الـ)
+
 toWords("1250", {currency: "EGP", wordOrder: "small"});
 // خمسون ومائتان وألف جنيه مصري  (the classical order)
+
 toParts("-1250.5", {currency: "EGP"}).whole;   // ألف ومائتين وخمسين جنيهًا مصريًا  (after سالب)
 
 const kw = createArqam({currency: "KWD"});
@@ -558,13 +596,19 @@ import "arqam/units";   // only for style "unit"; adds itself to arqam.NumberFor
 
 new NumberFormat("ar-QA", {style: "currency"}).format(1234.5);
 // ألف ومائتان وأربعة وثلاثون ريالًا قطريًا، وخمسون درهمًا          (the currency of the locale's country)
+
 NumberFormat({style: "percent", maximumFractionDigits: 1}).format(0.125);
 // اثنا عشر فاصلة خمسة بالمائة
+
 NumberFormat({style: "unit", unit: "kilometer"}).format(12.5);   // اثنا عشر كيلومترًا، وخمسمائة متر
+
 NumberFormat({style: "ordinal", ordinal: "feminine"}).format(21);   // الحادية والعشرون
+
 [1, 2, 3].map(NumberFormat({style: "ordinal"}).format);   // ["الأول", "الثاني", "الثالث"]
+
 NumberFormat({style: "currency", currency: "QAR"}).formatRange(1000, 2000);
 // من ألف ريال قطري إلى ألفي ريال قطري
+
 NumberFormat({style: "date"}).formatRange("2026-11-01", "2026-11-15");
 // من الأول إلى الخامس عشر من شهر نوفمبر لعام ألفين وستة وعشرين للميلاد
 ```
@@ -611,6 +655,7 @@ airline hubs are named too, and `registerTimeZone()` names any other zone. The z
 ```js
 arqam.toDateTime("2026-11-24T06:15:00Z", {locale: "ar-SA"});
 // الرابع والعشرون من شهر نوفمبر لعام ألفين وستة وعشرين للميلاد، الساعة التاسعة وخمس عشرة دقيقةً صباحًا بتوقيت مكة المكرمة
+
 arqam.toTime("2026-11-24T06:15:00Z", {timeZone: "Europe/London"});
 // الساعة السادسة وخمس عشرة دقيقةً صباحًا بتوقيت لندن
 ```
@@ -624,13 +669,21 @@ gender and case:
 
 ```js
 arqam("2500", "LBP", {approx: "about"});   // قرابة ألفين وخمسمائة ليرة لبنانية
+
 arqam("2500", "LBP", {approx: "over"});   // ما يزيد على ألفين وخمسمائة ليرة لبنانية
+
 arqam("2500", "LBP", {approx: "under"});   // أقل من ألفين وخمسمائة ليرة لبنانية
+
 arqam("2500", "LBP", {approx: "atLeast"});   // ما لا يقل عن ألفين وخمسمائة ليرة لبنانية
+
 arqam("2500", "LBP", {approx: "atMost"});   // ما لا يزيد على ألفين وخمسمائة ليرة لبنانية
+
 arqam("5000", "IQD", {approx: "few"});   // بضعة آلاف دينار عراقي
+
 arqam("300", "DZD", {approx: "few"});   // بضع مئات من الدنانير الجزائرية
+
 arqam("15", "SDG", {approx: "few"});   // بضعة عشر جنيهًا سودانيًا
+
 arqam("125", "MAD", {approx: "plus"});   // مائة ونيف وعشرون درهمًا مغربيًا
 ```
 
@@ -644,6 +697,41 @@ arqam("125", "MAD", {approx: "plus"});   // مائة ونيف وعشرون در�
 
 A number that neither fits gives `""`; with `strict: "on"` it throws a `RangeError`.
 
+## Fractions
+
+A fraction is written as you type it: `3/4`, `3 1/2`, `3½`, `-3/4`. Halves to tenths are named (ثلث، ربع … عشر, with a
+damma on the second letter in full tashkeel); above tenths a fraction is «أجزاء من». A value of one or more is a mixed
+number unless `fractionMixed: "off"`.
+
+```js
+arqam("3/4");   // ثلاثة أرباع
+
+arqam("3½");   // ثلاثة ونصف
+
+arqam("-3/4");   // سالب ثلاثة أرباع
+
+arqam.toFraction("7/16");   // سبعة أجزاء من ستة عشر
+
+arqam.toFraction("5/3", {fractionMixed: "off"});   // خمسة أثلاث
+
+arqam.toFraction("3/4", {fractionForm: "math"});   // ثلاثة على أربعة
+```
+
+A fraction of a noun (`fractionOf`): the fraction takes the case you ask for and your words follow it exactly as you give
+them. With a currency the exact amount is written in the small unit, or the fraction is named with `fractionUnit: "named"`:
+
+```js
+arqam.toFraction("2/3", {fractionOf: "المبلغ", ierab: "nasb"});   // ثلثي المبلغ
+
+arqam.toFraction("2/3", {fractionOf: "الْمَبْلَغِ", ierab: "nasb", tashkeel: "full"});   // ثُلُثَيِ الْمَبْلَغِ
+
+arqam.toFraction("3/4", {currency: "QAR"});   // خمسة وسبعون درهمًا قطريًا
+
+arqam.toFraction("3/4", {currency: "QAR", fractionUnit: "named"});   // ثلاثة أرباع ريال قطري
+```
+
+The fraction words in every form, case and tashkeel level are in the [golden book](golden/README.md)'s fraction files.
+
 ## Words back to numbers
 
 `arqam/words` reads Arabic number words in any text (dialects too), with fractions, currencies and a cheque check. It is
@@ -653,12 +741,22 @@ a sub-library: it uses the engine's own functions, and importing it brings the e
 import wordsToNumbers, {find, verify} from "arqam/words";
 
 wordsToNumbers("لدي ألفان وخمسمائة ريال وخمستاشر كتاب");   // لدي 2500 ريال و15 كتاب
+
+wordsToNumbers("دفعت ثلاثة أرباع المبلغ");   // دفعت 3/4 المبلغ
+
+wordsToNumbers("سبعة أجزاء من ستة عشر", {fractions: "on"});   // 7/16
+
 wordsToNumbers("ألف، ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا", {currency: "code"});
 // 1250.50 QAR
+
 verify("فقط ألف ومائتان وخمسون ريالًا قطريًا لا غير", "1250", {currency: "QAR"}).ok;   // true
+
 verify("ألف ريال قطري، وخمسون درهما", "1250.75", {currency: "QAR"}).issue;   // both
+
 verify("ألف ريال قطري، وخمسون درهما", "1250.75", {currency: "QAR"}).difference;   // -250.25
+
 verify("ألف ريال قطري، وخمسون درهما", "1250.75", {currency: "QAR"}).expectedWords;
+
 // ألف ومائتان وخمسون ريالًا قطريًا، وخمسة وسبعون درهمًا
 ```
 
@@ -678,6 +776,7 @@ the page.
 
 ```js
 import {explain} from "arqam/explain";
+
 explain("13", {currency: "SYP"}).words[0].why;
 // الجزء الأول من 13 يخالف المعدود: «ليرة» مؤنث فجاء بلا تاء.
 ```
@@ -698,8 +797,10 @@ Arabic-Western numbers everywhere else; `arabicNumbers` changes it either way:
 ```js
 arqam.toWords("1250.5", "ar-SA", {style: "currency", brackets: "end"});
 // ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً (١٬٢٥٠٫٥٠ SAR)
+
 arqam.toWords("1250.5", "ar-KW", {style: "currency", brackets: "end"});
 // ألف ومائتان وخمسون دينارًا كويتيًا، وخمسمائة فلس (1,250.500 KWD)
+
 arqam.toWords("1250.5", "ar-KW", {style: "currency", arabicNumbers: "eastern", brackets: "end"});
 // ألف ومائتان وخمسون دينارًا كويتيًا، وخمسمائة فلس (١٬٢٥٠٫٥٠٠ KWD)
 ```
@@ -746,8 +847,10 @@ Both languages at once, as on a bilingual cheque or contract:
 ```js
 arqam.toBilingual("1250.50", "QAR").ar;
 // فقط ألف ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا لا غير
+
 arqam.toBilingual("1250.50", "QAR").en;
 // One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams Only
+
 arqam.toBilingual("1250.50", "QAR").figure;   // 1,250.50 QAR
 ```
 
@@ -769,6 +872,7 @@ English, `lang: ["ar", "en"]` in both. The wording is Arqam's own, the same as t
 ```js
 arqam.toClause("cheque", "15400.75", "QAR", {payee: "شركة الخليج للتجارة"}).lines[1];
 // مبلغًا وقدره: فقط خمسة عشر ألفًا وأربعمائة ريال قطري، وخمسة وسبعون درهمًا لا غير (15,400.75 QAR)
+
 arqam.toClause("cheque", "15400.75", "QAR", {payee: "Gulf Trading Co.", lang: "en"}).lines[1];
 // The sum of: Fifteen Thousand Four Hundred Qatari Riyals and Seventy-Five Dirhams Only (QAR 15,400.75)
 ```
@@ -813,9 +917,9 @@ import arqam, { type ArqamOptions } from "arqam";
 const cheque: ArqamOptions = {
   currency: "QAR",
   tashkeel: "alif",
-  ierab: "raf",
-  prefix: "فقط",
-  suffix: "لا غير",
+  ierab   : "raf",
+  prefix  : "فقط",
+  suffix  : "لا غير",
   brackets: "end",
 };
 
@@ -892,5 +996,5 @@ The Arqam page, manual and playground are published on [arqampro.com](https://ar
 
 ## Licence and author
 
-MIT licence (see [LICENSE](LICENSE)). © Mohsen Alyafei (محسن اليافعي).
+MIT licence (see [LICENSE](LICENSE)). © 2020-2026 Mohsen Alyafei (محسن اليافعي).
 
