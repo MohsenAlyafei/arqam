@@ -43,9 +43,9 @@ Arqam writes them with the correct gender, number and case every time, and is ch
 | **Ready&nbsp;for&nbsp;cheques&nbsp;and&nbsp;invoices** | 188 currencies with their subunits, «فقط … لا غير», the legal wording, and the same amount in English |
 | **No&nbsp;size&nbsp;limit** | Whole numbers of any length and decimals with as many places as you need; the benchmark writes numbers of up to 1,000,000 digits |
 | **More&nbsp;than&nbsp;amounts** | Ordinals up to 999,999, Hijri and Gregorian dates, times and fractions |
-| **Words&nbsp;back&nbsp;to&nbsp;numbers** | `arqam/words` reads Arabic amounts back into figures, to check a document, including local dialects: «ألفين وخمسمية» as 2500 |
-| **Explains&nbsp;its&nbsp;own&nbsp;grammar** | `arqam/explain` gives each word's case (الإعراب), the reason and the rule: for schools, students and proofreaders |
-| **Units&nbsp;of&nbsp;measure** | `arqam/units`: 304 units, by their international or Arabic names |
+| **Words&nbsp;back&nbsp;to&nbsp;numbers** | `arqam/ar-fromWords` reads Arabic amounts back into figures, to check a document, including local dialects: «ألفين وخمسمية» as 2500 |
+| **Explains&nbsp;its&nbsp;own&nbsp;grammar** | `arqam/ar-explain` gives each word's case (الإعراب), the reason and the rule: for schools, students and proofreaders |
+| **Units&nbsp;of&nbsp;measure** | `arqam/ar-units`: 304 units, by their international or Arabic names |
 | **Arabic&nbsp;and&nbsp;English** | `arqam/en` writes the same amount in UK or US English, for bilingual documents |
 | **The&nbsp;Golden&nbsp;Book** | A free reference of Arabic number and amount words: 7,934 numbers in every gender and case, with no marks, the tanween alif or full tashkeel, with and without the legal form, as JSON: 350,100 entries (314,028 number forms and 36,072 currency-amount forms). Use it to test any tafqeet engine, in any programming language: [golden/](golden/) · [see it online](https://arqampro.com/docs/golden.html) |
 | **Light&nbsp;and&nbsp;private** | Pure JavaScript, no dependencies, nothing sent over the network, TypeScript types, MIT licence |
@@ -72,7 +72,7 @@ arqam("1250.50", "ar-SA", {style: "currency", currency: "SAR"});
 // ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً
 
 arqam("1250.50", "en-US", {style: "currency", currency: "SAR"});
-// One Thousand Two Hundred Fifty Saudi Riyals and Fifty Halalahs
+// One thousand two hundred fifty Saudi riyals, and fifty halalahs
 
 arqam(1250);   // ألف ومائتان وخمسون
 
@@ -105,7 +105,7 @@ Intl's option names, defaults and methods are kept; Arqam's own options sit besi
 
 > [!NOTE]
 > **Arqam 2 is the latest library.** Version `1.1.2` on npm was my earlier 2020 release (`arqam@1`); if you use it, stay
-> on `arqam@1`. Version 2 (`arqam`) brings the full `arqamAR` grammar engine, `arqam/words` and `arqam/explain`.
+> on `arqam@1`. Version 2 (`arqam`) brings the full `arqamAR` grammar engine, `arqam/ar-fromWords` and `arqam/ar-explain`.
 
 <p align="center">
   <a href="https://arqampro.com"><img src="images/page-preview.png" width="820" alt="The Arqam page at arqampro.com: a number typed in, its words, and the options"></a><br>
@@ -116,7 +116,7 @@ Intl's option names, defaults and methods are kept; Arqam's own options sit besi
 
 | **Get started** | **The Arabic engine** | **Languages and more** |
 |:---|:---|:---|
-| [Why Arqam](#why-arqam)<br>[Why not ask an AI model?](#why-not-ask-an-ai-model-to-do-the-job)<br>[Install](#install)<br>[Quick start](#quick-start)<br>[Recipes](#recipes)<br>[Web API](#web-api-tafqeet-from-any-program) | [The engine (arqamAR)](#the-arabic-engine-arqamar)<br>[Specifications](#specifications)<br>[The calls](#the-calls)<br>[Options](#options)<br>[The Intl-style formatter](#the-intl-style-formatter)<br>[Units of measure](#units-of-measure)<br>[Regions and time zones](#regions-and-time-zones)<br>[Approximate quantities](#approximate-quantities)<br>[Words back to numbers](#words-back-to-numbers)<br>[Explain the grammar](#explain-the-grammar)<br>[Eastern and Western digits](#arabic-eastern-and-arabic-western-numbers) | [Languages](#languages)<br>[Two languages at once](#two-languages-at-once)<br>[Documents: cheques, invoices …](#documents-cheques-invoices-receipts-contracts)<br>[Adding a language](#adding-a-language)<br>[TypeScript, browsers and size](#typescript-browsers-node-and-size)<br>[Documentation and online tools](#documentation-and-online-tools)<br>[This repository](#this-repository)<br>[Licence and author](#licence-and-author) |
+| [Why Arqam](#why-arqam)<br>[Why not ask an AI model?](#why-not-ask-an-ai-model-to-do-the-job)<br>[Install](#install)<br>[Quick start](#quick-start)<br>[Recipes](#recipes)<br>[Command line](#command-line)<br>[Web API](#web-api-tafqeet-from-any-program) | [The engine (arqamAR)](#the-arabic-engine-arqamar)<br>[Specifications](#specifications)<br>[The calls](#the-calls)<br>[Options](#options)<br>[The Intl-style formatter](#the-intl-style-formatter)<br>[Units of measure](#units-of-measure)<br>[Regions and time zones](#regions-and-time-zones)<br>[Approximate quantities](#approximate-quantities)<br>[Words back to numbers](#words-back-to-numbers)<br>[Explain the grammar](#explain-the-grammar)<br>[Eastern and Western digits](#arabic-eastern-and-arabic-western-numbers) | [Languages](#languages)<br>[Two languages at once](#two-languages-at-once)<br>[Documents: cheques, invoices …](#documents-cheques-invoices-receipts-contracts)<br>[Adding a language](#adding-a-language)<br>[TypeScript, browsers and size](#typescript-browsers-node-and-size)<br>[Documentation and online tools](#documentation-and-online-tools)<br>[This repository](#this-repository)<br>[Licence and author](#licence-and-author) |
 
 <!-- gen:why -->
 ## Why Arqam
@@ -132,7 +132,7 @@ Arqam (أرقام, meaning "numbers") was built to ensure that every amount on a
   - **Case (إعراب):** nominative, accusative and genitive. The dual drops its ن in iḍāfa (ألفا ريال, not ألفان ريال), and the تمييز after 11 to 99 is accusative.
   - **Spelling and marks:** more than 60 options, among them tashkeel from none to full, مائة or مئة, the Arabic (مليار), short (بليون) and long scales, and the cheque form «فقط … لا غير».
 - **188 currencies, exact amounts:** each with its unit and sub-unit, decimal places, gender and plurals. Amounts are read as text or BigInt, so there is no floating-point error, and there is no limit on the size of a number.
-- **More than amounts:** ordinals, approximate quantities (قرابة، ما يزيد على، أقل من، بضعة، نيّف), Hijri and Gregorian dates, times and fractions. Arabic words read back into digits (`arqam/words`), and the إعراب of every word (`arqam/explain`).
+- **More than amounts:** ordinals, approximate quantities (قرابة، ما يزيد على، أقل من، بضعة، نيّف), Hijri and Gregorian dates, times and fractions. Arabic words read back into digits (`arqam/ar-fromWords`), and the إعراب of every word (`arqam/ar-explain`).
 - **No dependencies, runs anywhere:** ES modules for the browser (also straight from jsDelivr), Node, Deno and bundlers; Arabic built in, English as `arqam/en`.
 - **Checked against the Golden Book:** 350,100 entries (314,028 number forms and 36,072 currency-amount forms).
 
@@ -150,9 +150,9 @@ AI models are useful for many things, but an amount in words for a cheque or a c
 - **sends your data away**: the amount, and often the payee, goes to a third party.
 
 Arqam runs locally, in microseconds, on fixed grammar rules: the same input gives the same words on every machine,
-and `arqam/explain` shows the rule behind each word.
+and `arqam/ar-explain` shows the rule behind each word.
 
-**You get the same result every time for the same input and options, which is exactly what you want for cheques, invoices, contracts, and legal documents.**
+**With arqam you get the same result every time for the same input and options, which is exactly what you want for cheques, invoices, contracts, and legal documents.**
 
 ```js
 arqam.toWords("432215.750", "KWD", {ierab: "nasb", tashkeel: "full"});
@@ -180,7 +180,7 @@ The modules are minified, each under a banner with its version and licence; the 
 
 **In a web page, from a CDN.** jsDelivr serves the latest version of the npm package, so fixes and new features
 arrive by themselves; every new version of Arqam stays backward compatible. To keep one exact version, write
-`arqam@2.0.2` in the address.
+`arqam@2.0.3` in the address.
 
 ```html
 <script type="module">
@@ -190,25 +190,27 @@ arrive by themselves; every new version of Arqam stays backward compatible. To k
 </script>
 ```
 
-For every part, an import map gives the page the same names as npm (`"arqam"`, `"arqam/en"`, `"arqam/words"`,
-`"arqam/explain"`, `"arqam/units"`); the parts import `./arqamAR.mjs` beside them, so all share one library:
+For every part, an import map gives the page the same names as npm (`"arqam"`, `"arqam/en"`, `"arqam/ar-fromWords"`,
+`"arqam/ar-explain"`, `"arqam/ar-units"`, `"arqam/en-fromWords"`); the parts import `./arqamAR.mjs` (or `./arqamEN.mjs`) beside
+them, so all share one library:
 
 ```html
 <script type="importmap">
 {"imports": {
-  "arqam":         "https://cdn.jsdelivr.net/npm/arqam/dist/arqamAR.mjs",
-  "arqam/en":      "https://cdn.jsdelivr.net/npm/arqam/dist/arqamEN.mjs",
-  "arqam/words":   "https://cdn.jsdelivr.net/npm/arqam/dist/arqamWordsToNumbers.mjs",
-  "arqam/explain": "https://cdn.jsdelivr.net/npm/arqam/dist/arqamExplain.mjs",
-  "arqam/units":   "https://cdn.jsdelivr.net/npm/arqam/dist/arqamUnits.mjs"
+  "arqam":               "https://cdn.jsdelivr.net/npm/arqam/dist/arqamAR.mjs",
+  "arqam/en":            "https://cdn.jsdelivr.net/npm/arqam/dist/arqamEN.mjs",
+  "arqam/ar-fromWords":  "https://cdn.jsdelivr.net/npm/arqam/dist/arqamAR-fromWords.mjs",
+  "arqam/ar-explain":    "https://cdn.jsdelivr.net/npm/arqam/dist/arqamAR-explain.mjs",
+  "arqam/ar-units":      "https://cdn.jsdelivr.net/npm/arqam/dist/arqamAR-units.mjs",
+  "arqam/en-fromWords":  "https://cdn.jsdelivr.net/npm/arqam/dist/arqamEN-fromWords.mjs"
 }}
 </script>
 <script type="module">
   import arqam from "arqam";
   import "arqam/en";   // English: adds itself to arqam (nothing to name)
-  import wordsToNumbers from "arqam/words";   // words back to numbers
-  import arqamExplain from "arqam/explain";   // the grammar of each word
-  import "arqam/units";   // units of measure: adds itself to arqam.NumberFormat
+  import wordsToNumbers from "arqam/ar-fromWords";   // words back to numbers
+  import arqamARExplain from "arqam/ar-explain";   // the grammar of each word
+  import "arqam/ar-units";   // units of measure: adds itself to arqam.NumberFormat
 
   arqam("1250.50", "SAR");   // in Arabic words
 
@@ -216,14 +218,14 @@ For every part, an import map gives the page the same names as npm (`"arqam"`, `
 
   wordsToNumbers("ألفان وخمسمائة ريال");   // the number back
 
-  arqamExplain("1250.50", {currency: "SAR"}).words;   // each word, with its grammar
+  arqamARExplain("1250.50", {currency: "SAR"}).words;   // each word, with its grammar
 
   new arqam.NumberFormat("ar", {style: "unit", unit: "kilometer"}).format(12.5);
 </script>
 ```
 
-Take only the lines you need. `arqam/en` and `arqam/units` have no `from`: importing them adds English and the units
-to `arqam`, so there is nothing to name. To check the files, give the exact version (`arqam@2.0.2`) and add an
+Take only the lines you need. `arqam/en` and `arqam/ar-units` have no `from`: importing them adds English and the units
+to `arqam`, so there is nothing to name. To check the files, give the exact version (`arqam@2.0.3`) and add an
 `"integrity"` entry to the import map with the hashes in `dist/SRI.txt`.
 
 **Without npm**, take the files from [`dist/`](dist/) in this repository or from the [download page](https://arqampro.com/download/),
@@ -232,9 +234,9 @@ or load the plain scripts in [`src/`](src/) with a `<script>` tag:
 ```html
 <script src="arqamAR.js"></script>            <!-- the library: window.arqam, and its Arabic engine window.arqamAR -->
 <script src="arqamEN.js"></script>            <!-- optional: English, by its locale ("en-GB") -->
-<script src="arqamWordsToNumbers.js"></script> <!-- optional: words back to numbers -->
-<script src="arqamExplain.js"></script>        <!-- optional: «اشرح» -->
-<script src="arqamUnits.js"></script>          <!-- optional: NumberFormat style "unit" -->
+<script src="arqamAR-fromWords.js"></script> <!-- optional: words back to numbers -->
+<script src="arqamAR-explain.js"></script>        <!-- optional: «اشرح» -->
+<script src="arqamAR-units.js"></script>          <!-- optional: NumberFormat style "unit" -->
 ```
 
 ## Quick start
@@ -253,7 +255,7 @@ arqam.toDate("18/11/2026", {calendar: "both", tashkeel: "full"});
 // الثَّامِنَ عَشَرَ مِنْ شَهْرِ نُوفَمْبِرَ لِعَامِ أَلْفَيْنِ وَسِتَّةٍ وَعِشْرِينَ لِلْمِيلَادِ، الْمُوَافِقُ الثَّامِنَ مِنْ شَهْرِ جُمَادَى الْآخِرَةِ لِعَامِ أَلْفٍ وَأَرْبَعِمِائَةٍ وَثَمَانِيَةٍ وَأَرْبَعِينَ لِلْهِجْرَةِ
 
 arqam("1250.50", "en-GB", {style: "currency", currency: "QAR", only: "end", brackets: "end"});
-// One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams Only (QAR 1,250.50)
+// One thousand two hundred and fifty Qatari riyals, and fifty dirhams only (QAR 1,250.50)
 
 arqam("1.23456");   // واحد، ومائتان وخمسة وثلاثون جزءًا من الألف
 
@@ -275,7 +277,7 @@ new arqam.NumberFormat("ar-QA", {style: "currency", currency: "QAR"}).format(125
 // ألف ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا
 
 new arqam.NumberFormat("en-GB", {style: "currency", currency: "QAR"}).format(1250.5);
-// One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams
+// One thousand two hundred and fifty Qatari riyals, and fifty dirhams
 ```
 
 Pass amounts as text (`"1250.50"`): a JS number keeps only about 16 significant digits.
@@ -356,8 +358,8 @@ One call for each common task.
 ```js
 import arqam from "arqam";
 import "arqam/en";       // English: adds itself to arqam
-import "arqam/units";    // units of measure: adds itself to arqam.NumberFormat
-import wordsToNumbers from "arqam/words";
+import "arqam/ar-units";    // units of measure: adds itself to arqam.NumberFormat
+import wordsToNumbers from "arqam/ar-fromWords";
 
 // a cheque: the legal form, «فقط … لا غير» and the figure
 arqam("15400.75", "QAR", {legal: "auto", prefix: "فقط", suffix: "لا غير", brackets: "end"});
@@ -365,7 +367,7 @@ arqam("15400.75", "QAR", {legal: "auto", prefix: "فقط", suffix: "لا غير"
 
 // a bilingual invoice
 arqam.toBilingual("1250.50", "SAR").en;
-// One Thousand Two Hundred and Fifty Saudi Riyals and Fifty Halalahs Only
+// One Thousand Two Hundred and Fifty Saudi Riyals, and Fifty Halalahs Only
 
 // the case after a verb or a preposition: دفعتُ …
 arqam("2000", "SAR", {ierab: "nasb"});   // ألفي ريال سعودي
@@ -379,7 +381,7 @@ arqam.toTime("15:45");   // الساعة الثالثة وخمس وأربعون 
 
 arqam("21", {ordinal: "feminine"});   // الحادية والعشرون
 
-arqam("125", "MAD", {approx: "plus"});   // مائة ونيف وعشرون درهمًا مغربيًا
+arqam("125", "MAD", {approx: "plus"});   // مائة ونيّف وعشرون درهمًا مغربيًا
 
 new arqam.NumberFormat("ar", {style: "unit", unit: "kilometer-per-hour"}).format(120);
 // مائة وعشرون كيلومترًا في الساعة
@@ -387,6 +389,37 @@ new arqam.NumberFormat("ar", {style: "unit", unit: "kilometer-per-hour"}).format
 // words back to a number, dialect included
 wordsToNumbers("ألفين وخمسمية ريال");   // 2500 ريال
 ```
+
+## Command line
+
+Arqam works from a terminal too, with nothing to install: `npx` fetches it the first time. It needs Node.js 14.13 or
+later, has no dependencies, and never uses the network, so Python, PHP, shell scripts and Excel macros can call it.
+
+```sh
+npx arqam 1250.50 QAR
+# ألف ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا
+
+npx arqam 1250.50 QAR --lang en
+# One thousand two hundred fifty Qatari riyals, and fifty dirhams
+
+npx arqam 1250.50 QAR --tashkeel full                       # any option of the library: --name value
+npx arqam both 1250.50 QAR                                  # Arabic and English, one line each
+npx arqam cheque 15400.75 QAR --payee "Gulf Trading Co." --lang en
+npx arqam read "ألف ومائتان وخمسون ريالا"                     # 1250
+npx arqam verify "ألف ومائتان وخمسون ريالا قطريا" 1250        # exit code 0: the words say the figure
+npx arqam explain 21                                        # the grammar of each word
+```
+
+Many numbers at once, one per line (`1250.50`, or `7.5,USD` with its own currency), from a file or a pipe, as text,
+CSV, TSV or JSON; there is one line out for each line in, and a line that fails is empty with its reason on stderr:
+
+```sh
+npx arqam QAR --file amounts.txt --format csv > words.csv
+```
+
+To keep it: `npm install -g arqam`, then `arqam …`. `arqam --help` lists every command. Exit codes: 0 done, 1 an
+error, 2 `verify` found other words. The manual's chapter [The command line](https://arqampro.com/docs/manual.html#cli)
+has every command with its output.
 
 ## Web API: tafqeet from any program
 
@@ -402,7 +435,7 @@ https://api.arqampro.com/v1/words?n=1250.50&currency=SAR
 ```
 
 ```json
-{ "input": "1250.50", "words": "ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً", "version": "1.93" }
+{ "input": "1250.50", "words": "ألف ومائتان وخمسون ريالًا سعوديًا، وخمسون هللةً", "version": "2.00" }
 ```
 
 `version` is the Arabic engine's version (`arqamEngine` in `package.json`), not the npm package's.
@@ -416,6 +449,7 @@ https://api.arqampro.com/v1/words?n=1250.50&currency=SAR
 | `/v1/time?t=15:45` | a time in words |
 | `/v1/fraction?f=3%2F4` | a fraction in words (`fractionForm`, `fractionOf=…` for «ثلثا المبلغ») |
 | `/v1/value?text=…` | Arabic words back to their number (`fractions=on`: «ثلاثة أرباع» → `3/4`) |
+| `/v1/english-value?text=…` | English words back to their number (three quarters → `0.75`; `ordinals=on`: twenty-first → `21`; `fractions=on`: a half → `0.5`) |
 | `/v1/explain?n=…` | the إعراب of each word |
 
 The options are the library's own (`currency`, `tashkeel`, `ierab`, `legal`, `wordOrder` …); `format=text` gives the
@@ -450,7 +484,7 @@ noun takes its four forms: singular, dual, plural, and the accusative singular a
 and follow the Basran rule for iḍāfa (مائة الألف، مائتا الألف).
 
 **What's new since `arqam@1`:** the three cases, ordinals to 999,999, six tashkeel modes, words back to numbers
-(`arqam/words`) and the grammar of each word (`arqam/explain`).
+(`arqam/ar-fromWords`) and the grammar of each word (`arqam/ar-explain`).
 
 ## Specifications
 
@@ -465,13 +499,13 @@ and follow the Basran rule for iḍāfa (مائة الألف، مائتا الأ
 | Scales | Arabic (مليار), short (بليون) and long (European), with `scale` |
 | Output numerals | Arabic-Western or Arabic-Eastern, with `arabicNumbers` |
 | Currencies | 188 built in, plus your own with `registerCurrency` |
-| Units of measure | 304 built in (`arqam/units`) |
+| Units of measure | 304 built in (`arqam/ar-units`) |
 | Ordinals | 1 to 999,999, with gender and the three cases. Follows the Basran rule for iḍāfa |
 | Approximate quantities | Seven forms with `approx`, each in the right gender and case: about (قرابة), over (ما يزيد على), under (أقل من), at least (ما لا يقل عن), at most (ما لا يزيد على), few (بضعة) and plus (نيّف) |
 | Dates and times | Gregorian and Hijri (Umm al-Qura) dates, times, time zones, styles, durations and ranges |
 | Grammar | Gender polarity of 3–10. The three cases. The dual, which loses its ن in iḍāfa. The four forms of the counted noun. Six tashkeel modes. Word order |
-| Words back to numbers, `verify()` | Reads Fuṣḥā (الفصحى) and colloquial Arabic back into digits, whatever the hamza (`arqam/words`). `verify()` reports what differs |
-| Grammar explainer | The إعراب of each word, with its rule (`arqam/explain`). The [playground](https://arqampro.com/docs/playground.html) writes the call for you |
+| Words back to numbers, `verify()` | Reads Fuṣḥā (الفصحى) and colloquial Arabic back into digits, whatever the hamza (`arqam/ar-fromWords`). `verify()` reports what differs |
+| Grammar explainer | The إعراب of each word, with its rule (`arqam/ar-explain`). The [playground](https://arqampro.com/docs/playground.html) writes the call for you |
 | Intl-style API | `NumberFormat`: `format`, `formatToParts`, `formatRange` |
 | Languages | Arabic (built in) and English (`arqam/en`), each its own engine; more as modules |
 | Documents | Cheque, invoice, receipt and contract wording, in Arabic, English or both (`toClause`) |
@@ -592,7 +626,7 @@ the options; `new` is optional.
 
 ```js
 import {NumberFormat} from "arqam";
-import "arqam/units";   // only for style "unit"; adds itself to arqam.NumberFormat
+import "arqam/ar-units";   // only for style "unit"; adds itself to arqam.NumberFormat
 
 new NumberFormat("ar-QA", {style: "currency"}).format(1234.5);
 // ألف ومائتان وأربعة وثلاثون ريالًا قطريًا، وخمسون درهمًا          (the currency of the locale's country)
@@ -629,7 +663,7 @@ and every Arqam option work together; Arqam's name wins if both are given.
 
 ## Units of measure
 
-The units add-on (`arqam/units`, or `src/arqamUnits.js`) brings 304 units: lengths, areas, volumes, weights, speeds,
+The units add-on (`arqam/ar-units`, or `src/arqamAR-units.js`) brings 304 units: lengths, areas, volumes, weights, speeds,
 times, data, electrical units, pressure, energy, flow, fuel use and more. A unit is found by its Intl name
 (`"kilometer-per-hour"`), its key (`"E04"`) or its Arabic name (`"كيلومتر في الساعة"`).
 
@@ -684,24 +718,29 @@ arqam("300", "DZD", {approx: "few"});   // بضع مئات من الدنانير
 
 arqam("15", "SDG", {approx: "few"});   // بضعة عشر جنيهًا سودانيًا
 
-arqam("125", "MAD", {approx: "plus"});   // مائة ونيف وعشرون درهمًا مغربيًا
+arqam("125", "MAD", {approx: "plus"});   // مائة ونيّف وعشرون درهمًا مغربيًا
 ```
 
 <p align="left"><img src="images/readme/example-approx6.png" width="690" alt="Arqam: six ways to write an approximate amount, in coloured words"></p>
 
-<p align="left"><img src="images/readme/example-approx.png" width="690" alt="Arqam: about 125 Moroccan dirhams (نيف), in coloured words"></p>
+<p align="left"><img src="images/readme/example-approx.png" width="690" alt="Arqam: about 125 Moroccan dirhams (نيّف), in coloured words"></p>
 
 «بضع» (`few`) stands for 3 to 9 of something: give 5, 15, 25, 500 or 5000.
 
-«نيّف» (`plus`) stands for 1 to 9 above a ten or a hundred: give 25, 125 or 103.
+«نيّف» (`plus`) stands for 1 to 9 above ten, a round ten or a hundred: give 15, 25, 125 or 103. It goes before the tens
+(«نيّف وعشرون»), or after them with `nayyifOrder: "after"` («عشرون ونيّف»), and always keeps its shadda. Most dictionaries
+give «نيّف» as 1 to 9; some give 1 to 3, with 4 to 9 as «بضع».
 
 A number that neither fits gives `""`; with `strict: "on"` it throws a `RangeError`.
 
 ## Fractions
 
-A fraction is written as you type it: `3/4`, `3 1/2`, `3½`, `-3/4`. Halves to tenths are named (ثلث، ربع … عشر, with a
-damma on the second letter in full tashkeel); above tenths a fraction is «أجزاء من». A value of one or more is a mixed
-number unless `fractionMixed: "off"`.
+A fraction is written as you type it: `3/4`, `3 1/2`, `3½`, `-3/4`. Halves to tenths are named (ثلث، ربع … عشر); above
+tenths a fraction is «أجزاء من». A value of one or more is a mixed number unless `fractionMixed: "off"`.
+
+In full tashkeel the first two letters take a damma (رُبُعٌ، خُمُسٌ). At every other level, خمس, سبع, تسع and عشر, and
+the duals of ربع and ثمن, keep a damma on the first letter, so they cannot be read as numbers: خُمس (a fifth), not خمس
+(five); رُبعان (two quarters), not ربعين (forty).
 
 ```js
 arqam("3/4");   // ثلاثة أرباع
@@ -734,11 +773,11 @@ The fraction words in every form, case and tashkeel level are in the [golden boo
 
 ## Words back to numbers
 
-`arqam/words` reads Arabic number words in any text (dialects too), with fractions, currencies and a cheque check. It is
+`arqam/ar-fromWords` reads Arabic number words in any text (dialects too), with fractions, currencies and a cheque check. It is
 a sub-library: it uses the engine's own functions, and importing it brings the engine with it.
 
 ```js
-import wordsToNumbers, {find, verify} from "arqam/words";
+import wordsToNumbers, {find, verify} from "arqam/ar-fromWords";
 
 wordsToNumbers("لدي ألفان وخمسمائة ريال وخمستاشر كتاب");   // لدي 2500 ريال و15 كتاب
 
@@ -762,27 +801,56 @@ verify("ألف ريال قطري، وخمسون درهما", "1250.75", {currenc
 
 <p align="left"><img src="images/readme/example-w2n.png" width="690" alt="Arqam: Arabic words read back as numbers, in coloured words"></p>
 
+### English words back to numbers
+
+`arqam/en-fromWords` reads English number words back to numbers: every form the English engine writes, in US or UK style
+and any letter case, amounts in the 188 currencies and the crypto coins, and numbers inside a sentence. It adds
+`fromWords`, `findNumbers` and `verify` to `arqamEN`, with the Arabic reader's results. It keeps no words of its own:
+the engine gives it its number words and currency names, so a currency added with `registerCurrency()` is read too.
+
+```js
+import "arqam/en";
+import arqamENFromWords from "arqam/en-fromWords";
+
+arqamEN.fromWords("One thousand two hundred fifty Qatari riyals, and fifty dirhams");   // 1250.5
+
+arqamEN.fromWords("twenty-first", {ordinals: "on"});   // 21
+
+arqamEN.verify("One thousand two hundred fifty US dollars only", "1250", {currency: "USD"}).ok;   // true
+
+arqamENFromWords("Pay five hundred Qatari riyals and fifty dirhams", {currency: "code"});   // Pay 500.50 QAR
+```
+
 When the words and the figure differ, `verify()` says how: `issue` is "whole" (the whole units differ), "subunit" (only
 the fraction), "both", "currency", "none" (no amount in the words) or "several"; `difference` is what the words say
 minus the figure; `expectedWords` is the figure in words. A mismatch is reported, never judged.
+
+`unread()` lists what the reader could not read beside the numbers it read: a word one letter from a number word
+(`"unknown"`, with the word it is `near`), or two numbers side by side that no reading order makes one (`"split"`):
+
+```js
+import {unread} from "arqam/ar-fromWords";
+
+unread("دفعت ألف ومائتين وخمسن ريالا")[0].text;   // وخمسن
+```
 
 Once it is loaded, the engine has both directions: `arqam.fromWords(text)`, `arqam.findNumbers(text)` and
 `arqam.verify(words, number)`.
 
 ## Explain the grammar
 
-`arqam/explain` (also a sub-library) gives every word with its إعراب, the reason and the rule, as the «اشرح» button on
+`arqam/ar-explain` (also a sub-library) gives every word with its إعراب, the reason and the rule, as the «اشرح» button on
 the page.
 
 ```js
-import {explain} from "arqam/explain";
+import {explain} from "arqam/ar-explain";
 
 explain("13", {currency: "SYP"}).words[0].why;
 // الجزء الأول من 13 يخالف المعدود: «ليرة» مؤنث فجاء بلا تاء.
 ```
 
 
-<p align="left"><img src="images/readme/grammar.png" width="760" alt="arqam/explain: each word of 23 Qatari riyals with its case and rule"></p>
+<p align="left"><img src="images/readme/grammar.png" width="760" alt="arqam/ar-explain: each word of 23 Qatari riyals with its case and rule"></p>
 
 ## Arabic-Eastern and Arabic-Western numbers
 
@@ -849,7 +917,7 @@ arqam.toBilingual("1250.50", "QAR").ar;
 // فقط ألف ومائتان وخمسون ريالًا قطريًا، وخمسون درهمًا لا غير
 
 arqam.toBilingual("1250.50", "QAR").en;
-// One Thousand Two Hundred and Fifty Qatari Riyals and Fifty Dirhams Only
+// One Thousand Two Hundred and Fifty Qatari Riyals, and Fifty Dirhams Only
 
 arqam.toBilingual("1250.50", "QAR").figure;   // 1,250.50 QAR
 ```
@@ -874,7 +942,7 @@ arqam.toClause("cheque", "15400.75", "QAR", {payee: "شركة الخليج لل�
 // مبلغًا وقدره: فقط خمسة عشر ألفًا وأربعمائة ريال قطري، وخمسة وسبعون درهمًا لا غير (15,400.75 QAR)
 
 arqam.toClause("cheque", "15400.75", "QAR", {payee: "Gulf Trading Co.", lang: "en"}).lines[1];
-// The sum of: Fifteen Thousand Four Hundred Qatari Riyals and Seventy-Five Dirhams Only (QAR 15,400.75)
+// The sum of: Fifteen Thousand Four Hundred Qatari Riyals, and Seventy-Five Dirhams Only (QAR 15,400.75)
 ```
 
 Options: `payee`, `for` (what the amount is for), `ref` (the cheque, invoice or receipt number), `date` (ISO text or a
@@ -893,6 +961,19 @@ A new language (French, German …) is a new engine and its documents; the libra
    library's table of languages (`globalThis[Symbol.for("arqam.languages")].xx`), so its locales reach it;
 2. its README, `xx/README.md`, and its manual, `docs/arqamXX-manual.html`, and its line in the table above;
 3. its document wording, if it writes documents, its tests, and its module `arqam/xx`.
+
+**The names.** Each part is named `arqam` + the language's code + what it does; the engine, which writes numbers in
+words, is the language's plain name:
+
+| Part | Arabic | English | A new language |
+|---|---|---|---|
+| The engine (toWords) | `arqamAR.js` · `arqam` or `arqam/ar` | `arqamEN.js` · `arqam/en` | `arqamXX.js` · `arqam/xx` |
+| Words back to numbers | `arqamAR-fromWords.js` · `arqam/ar-fromWords` | `arqamEN-fromWords.js` · `arqam/en-fromWords` | `arqamXX-fromWords.js` |
+| The grammar of each word | `arqamAR-explain.js` · `arqam/ar-explain` | | |
+| Units of measure | `arqamAR-units.js` · `arqam/ar-units` | | |
+
+A part attaches its calls to its engine (`arqamEN.fromWords()`, `arqamAR.explain()`); as a plain script its own name has
+no hyphen: `arqamARFromWords`, `arqamARExplain`, `arqamARUnits`, `arqamENFromWords`.
 
 See [the library's manual](https://arqampro.com/docs/manual.html#s6).
 
@@ -981,7 +1062,7 @@ engine as the npm package, with a code editor beside it:
 
 | Folder | What is in it |
 |---|---|
-| [`src/`](src/) | the library as plain scripts: `arqamAR.js`, `arqamWordsToNumbers.js`, `arqamExplain.js`, `arqamUnits.js` |
+| [`src/`](src/) | the library as plain scripts: `arqamAR.js`, `arqamAR-fromWords.js`, `arqamAR-explain.js`, `arqamAR-units.js` |
 | [`dist/`](dist/) | the ES modules, TypeScript declarations and `SRI.txt` (what npm installs) |
 | [`types/`](types/) | the TypeScript declarations (copied into `dist/` by the build) |
 | [`ar/`](ar/) | the README of the Arabic engine `arqamAR` (its code is in `src/`) |
@@ -996,5 +1077,5 @@ The Arqam page, manual and playground are published on [arqampro.com](https://ar
 
 ## Licence and author
 
-MIT licence (see [LICENSE](LICENSE)). © 2020-2026 Mohsen Alyafei (محسن اليافعي).
+MIT licence (see [LICENSE](LICENSE)). © 2020–2026 Mohsen Alyafei (محسن اليافعي).
 
